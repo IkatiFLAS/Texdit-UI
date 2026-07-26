@@ -19,6 +19,12 @@ bool Input::handleKey(
             return true;
         }
 
+        if (key == '\r') {
+            editor.insertNewLine();
+            return true;
+        }
+
+
     editor.insertChar(key);
     return true;
     }

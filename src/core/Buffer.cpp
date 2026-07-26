@@ -74,3 +74,23 @@ void Buffer::deleteChar(
 
     lines[row].erase(col - 1, 1);
 }
+
+void Buffer::insertNewLine(
+    size_t row,
+    size_t col
+) {
+    std::string line = lines[row];
+
+    std::string left = 
+        line.substr(0, col);
+
+    std::string right = 
+        line.substr(col);
+
+    lines[row] = left;
+
+    lines.insert(
+        lines.begin() + row + 1,
+        right
+    );
+}

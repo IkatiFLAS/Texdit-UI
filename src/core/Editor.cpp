@@ -3,6 +3,9 @@
 #include <iostream>
 
 bool Editor::openFile(const std::string& path) {
+
+    m_filename = path;
+
     return m_buffer.open(path);
 }
 
@@ -45,17 +48,15 @@ void Editor::moveDown() {
 void Editor::render() const {
 
     for (size_t row = 0;
-         row < m_buffer.lineCount();
-         ++row)
+            row < m_buffer.lineCount();
+            ++row)
     {
         auto line =
             m_buffer.getLine(row);
 
-        std::cout << "\n";
-
         for (size_t i = 0;
-            i < line.size();
-            ++i)
+                i < line.size();
+                ++i)
         {
             if (row == m_cursor.row()
                     && i == m_cursor.col())
@@ -65,26 +66,45 @@ void Editor::render() const {
 
             std::cout << line[i];
         }
-    }
+
+        if (row == m_cursor.row()
+                && m_cursor.col() == line.size())
+        {
+            std::cout << "|";
+        }
+
+        std::cout << "\n";
+}
 
 
-    std::cout << "\n";
+
     std::cout << "\n--------------------\n";
 
 
+    std::string modeText;
     switch (m_mode) {
         case Mode::Normal:
-            std::cout << "NORMAL";
+            modeText = "NORMAL";
             break;
 
         case Mode::Insert:
-            std::cout << " INSERT ";
+            modeText = " INSERT ";
             break;
 
         case Mode::Visual:
-            std::cout << " VISUAL ";
+            modeText = " VISUAL ";
             break;
     }
+    std::cout
+        << modeText
+        << " | "
+        << m_filename
+        << " | "
+        << "Ln " 
+        << m_cursor.row() + 1
+        << " Col "
+        << m_cursor.col() + 1
+        << '\n';
 }
 
 void Editor::clearScreen() const {
@@ -134,4 +154,21 @@ void Editor::deleteChar() {
     );
 
     m_cursor.moveLeft();
+}
+
+std::string Editor::filename() const {
+    return m_filename;
+}
+
+void Editor::insertNewLine() {
+    m_buffer.insertNewLine(
+        m_cursor.row(),
+        m_cursor.col()
+    );
+
+    m_cursor.setRow(
+        m_cursor.row() + 1
+    );
+
+    m_cursor.setCol(0);
 }

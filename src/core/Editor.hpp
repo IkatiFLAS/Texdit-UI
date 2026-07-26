@@ -32,11 +32,16 @@ class Editor {
         void insertChar(char ch);
 
         void deleteChar();
+
+        void insertNewLine();
+
+        std::string filename() const;
         
     private:
         Buffer m_buffer;
         Cursor m_cursor;
         Mode m_mode = Mode::Normal;
+        std::string m_filename;
 };
 
 

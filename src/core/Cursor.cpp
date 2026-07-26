@@ -28,3 +28,11 @@ size_t Cursor::row() const {
 size_t Cursor::col() const {
     return m_col;
 }
+
+void Cursor::setRow(size_t row) {
+    m_row = row;
+}
+
+void Cursor::setCol(size_t col) {
+    m_col = col;
+}
